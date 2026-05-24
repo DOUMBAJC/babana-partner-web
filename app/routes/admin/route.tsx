@@ -25,6 +25,7 @@ import {
   AlertCircle,
   Key,
   MessageSquare,
+  Users2,
 } from 'lucide-react';
 import type { Permission } from '~/types/auth.types';
 
@@ -96,6 +97,15 @@ function AdminContent() {
       action: 'Voir les rapports',
       color: 'bg-orange-500',
       href: '/admin/reports',
+    },
+    {
+      title: 'Analyse de l\'Effectif',
+      description: 'Vue consolidée des équipes, rôles et performances',
+      icon: Users2,
+      permission: 'view-users' as Permission,
+      action: 'Voir l\'effectif',
+      color: 'bg-babana-cyan',
+      href: '/admin/workforce',
     },
     {
       title: 'Paramètres système',
