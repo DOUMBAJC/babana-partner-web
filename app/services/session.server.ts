@@ -1,6 +1,16 @@
 import { createCookieSessionStorage, createCookie, redirect } from "react-router";
 
-const sessionSecret = import.meta.env.SESSION_SECRET || "default-secret-change-me";
+// IMPORTANT : lu via process.env (au démarrage du serveur). Vite n'expose dans
+// import.meta.env que les variables préfixées VITE_, donc l'ancien
+// `import.meta.env.SESSION_SECRET` valait toujours undefined → secret par défaut.
+const sessionSecret = process.env.SESSION_SECRET || "default-secret-change-me";
+
+if (import.meta.env.PROD && !process.env.SESSION_SECRET) {
+  console.warn(
+    "[session] SESSION_SECRET n'est pas défini : un secret par défaut est utilisé. " +
+      "Définissez SESSION_SECRET dans les variables d'environnement de l'hébergeur."
+  );
+}
 
 export const sessionStorage = createCookieSessionStorage({
   cookie: {

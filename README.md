@@ -134,7 +134,13 @@ import { Button, Card, Dialog, Input, Select } from '~/components';
 npm run dev         # Lancer en développement
 npm run build       # Créer un build
 npm run typecheck   # Vérifier les types TypeScript
+npm start           # Lancer le serveur de production (après npm run build)
 ```
+
+## 🌍 Déploiement
+
+L'application est déployée sur un hébergement Node.js (Hostinger).
+Voir le guide complet : [DEPLOIEMENT_HOSTINGER.md](./DEPLOIEMENT_HOSTINGER.md).
 
 ## 🚀 Démarrage
 
