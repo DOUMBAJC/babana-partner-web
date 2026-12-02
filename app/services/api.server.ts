@@ -33,14 +33,17 @@ export interface CreateApiOptions {
 
 export const createApi = (options: CreateApiOptions = {}) => {
   const { token, language = "fr" } = options;
-  const baseURL = import.meta.env.VITE_APP_API_URL || "http://localhost:8000/api";
+  // Côté serveur : la variable d'environnement d'exécution est prioritaire,
+  // puis la valeur figée au moment du build.
+  const baseURL =
+    process.env.VITE_APP_API_URL || import.meta.env.VITE_APP_API_URL || "http://localhost:8000/api";
 
   const api = axios.create({
     baseURL,
     headers: {
       "Content-Type": "application/json",
       "Accept-Language": language,
-      "X-API-Key": import.meta.env.VITE_APP_API_KEY || "",
+      "X-API-Key": process.env.VITE_APP_API_KEY || import.meta.env.VITE_APP_API_KEY || "",
     },
   });
 

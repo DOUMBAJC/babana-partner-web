@@ -15,7 +15,6 @@ import { LanguageSync } from "~/components/LanguageSync";
 import { ConsentBanner } from "~/components/ConsentBanner";
 import { ConnectionAlert } from "~/components/ConnectionAlert";
 import { Toaster } from "~/components";
-import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./app.css";
 
 export function meta({}: Route.MetaArgs) {
@@ -49,22 +48,25 @@ import { data } from "react-router";
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await getCurrentUser(request);
   const language = await getLanguage(request);
-  return data({ user, language });
+  // Domaine courant (ex. https://partner.babana.com) — plus d'URL d'hébergeur en dur
+  const appUrl = new URL(request.url).origin;
+  return data({ user, language, appUrl });
 }
 
 import { useLoaderData } from "react-router";
 
 export function Layout({ children }: { children: React.ReactNode }) {
 
-  let data: { user?: any, language?: string } | undefined;
+  let data: { user?: any, language?: string, appUrl?: string } | undefined;
   try {
-    data = useLoaderData<typeof loader>() as { user?: any, language?: string };
+    data = useLoaderData<typeof loader>() as { user?: any, language?: string, appUrl?: string };
   } catch {
     data = undefined;
   }
   
   const user = data?.user || null;
   const language = data?.language || "fr";
+  const appUrl = data?.appUrl || "";
 
   return (
     <html lang={language} suppressHydrationWarning>
@@ -101,8 +103,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Babana",
-              url: "https://babana-mobile.vercel.app", 
-              logo: "https://babana-mobile.vercel.app/app/assets/logo.png"
+              url: appUrl,
+              logo: `${appUrl}/favicon.ico`
             }),
           }}
         />
@@ -123,7 +125,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </LanguageProvider>
         <ScrollRestoration />
         <Scripts />
-        <SpeedInsights />
       </body>
     </html>
   );
@@ -159,7 +160,6 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           <ServerError error={error} isDev={import.meta.env.DEV} />
         )}
         <Scripts />
-        <SpeedInsights />
       </body>
     </html>
   );
