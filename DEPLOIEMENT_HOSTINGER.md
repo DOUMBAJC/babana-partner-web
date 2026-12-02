@@ -13,7 +13,7 @@ qui prend en charge les applications Node.js (« Web App » dans hPanel).
 
 | Élément | Avant (Vercel) | Maintenant |
 |---|---|---|
-| Démarrage | `react-router-serve` | `server.js` → `server/app.js` (Express) |
+| Démarrage | `react-router-serve` | `server.js` (Express, fichier unique et autonome) |
 | Compression | gérée par Vercel | gzip par Express |
 | Cache des assets | géré par Vercel | `/assets/*` en cache 1 an (fichiers hashés) |
 | Proxy HTTPS | — | `trust proxy` activé (URLs en `https://` correctes) |
